@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhD &amp; Postdoc Opportunities Board</title>
+  <meta name="description" content="Curated board of PhD programs, postdoctoral fellowships, and research openings — automatically extracted from academic flyers and job posts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>PhD &amp; Postdoc Board</h1>
+          <p class="tagline">Curated doctoral &amp; postdoctoral opportunities extracted from academic ads</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="exportCsvBtn" class="btn btn-secondary" type="button" title="Download filtered listings as CSV (opens in Excel)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Export CSV</span>
+        </button>
+        <button id="openAdminBtn" class="btn btn-primary" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Add Ad Photo</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary Stats Bar -->
+    <section class="stats-grid" aria-label="Board statistics">
+      <div class="stat-card">
+        <span class="stat-label">Total Listings</span>
+        <strong class="stat-value" id="statTotal">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Open / Upcoming</span>
+        <strong class="stat-value stat-accent" id="statOpen">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">PhD Programs</span>
+        <strong class="stat-value" id="statPhd">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Postdoc Roles</span>
+        <strong class="stat-value" id="statPostdoc">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Countries</span>
+        <strong class="stat-value" id="statCountries">—</strong>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="controls-panel" aria-label="Search and filter opportunities">
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="searchInput" type="search" placeholder="Search by university, topic, supervisor, funding, or keyword…" autocomplete="off" />
+        </div>
+
+        <div class="select-group">
+          <select id="countryFilter" aria-label="Filter by country">
+            <option value="all">All Countries</option>
+          </select>
+
+          <select id="statusFilter" aria-label="Filter by deadline status">
+            <option value="all">All Deadlines</option>
+            <option value="open">Open / Rolling Only</option>
+            <option value="closed">Past Deadlines</option>
+          </select>
+
+          <select id="sortSelect" aria-label="Sort listings">
+            <option value="deadline-asc">Sort: Open Deadlines First</option>
+            <option value="newest">Sort: Recently Added</option>
+            <option value="institution">Sort: Institution (A–Z)</option>
+            <option value="title">Sort: Title (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-group" role="group" aria-label="Filter by position level">
+          <button class="pill active" data-level="all" type="button">All</button>
+          <button class="pill" data-level="phd" type="button">PhD</button>
+          <button class="pill" data-level="postdoc" type="button">Postdoc</button>
+          <button class="pill" data-level="other" type="button">Industry &amp; Other</button>
+        </div>
+
+        <div class="view-controls">
+          <span id="resultsCount" class="results-count">Loading…</span>
+          <div class="view-toggle" role="group" aria-label="Display mode">
+            <button id="cardViewBtn" class="toggle-btn active" type="button" title="Card view" aria-label="Card view">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            </button>
+            <button id="tableViewBtn" class="toggle-btn" type="button" title="Table view" aria-label="Table view">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listings Container -->
+    <section id="listingsContainer" class="cards-grid" aria-live="polite"></section>
+
+    <!-- Table Container -->
+    <section id="tableContainer" class="table-wrapper hidden" aria-live="polite">
+      <table class="listings-table">
+        <thead>
+          <tr>
+            <th>Position / Program</th>
+            <th>Level</th>
+            <th>Institution</th>
+            <th>Location</th>
+            <th>Deadline</th>
+            <th>Funding</th>
+            <th>Supervisor</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="empty-state hidden">
+      <h3>No matching opportunities</h3>
+      <p>Try clearing your filters or searching a broader keyword.</p>
+      <button id="resetFiltersBtn" class="btn btn-secondary" type="button">Reset Filters</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Last updated: <span id="lastUpdated">—</span> · Hosted free on GitHub Pages</p>
+      <p class="footer-note">Always verify deadlines and requirements on the official institutional portal.</p>
+    </div>
+  </footer>
+
+  <!-- Listing Detail Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal modal-detail">
+      <div class="modal-header">
+        <div>
+          <div id="detailBadges" class="badge-row"></div>
+          <h2 id="detailTitle"></h2>
+          <p id="detailInstitution" class="modal-subtitle"></p>
+        </div>
+        <button class="icon-btn close-modal" data-close="detailModal" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body detail-layout">
+        <div class="detail-info">
+          <dl id="detailMeta" class="detail-meta-grid"></dl>
+          <div class="detail-section">
+            <h4>Project Scope &amp; Notes</h4>
+            <p id="detailNotes"></p>
+          </div>
+          <div id="detailDocsWrap" class="detail-section">
+            <h4>Required Documents / Application Info</h4>
+            <p id="detailDocs"></p>
+          </div>
+          <div class="detail-actions" id="detailActions"></div>
+        </div>
+        <div id="detailPhotoCol" class="detail-photo-col hidden">
+          <h4>Original Ad Photo</h4>
+          <a id="detailPhotoLink" href="#" target="_blank" rel="noopener noreferrer" title="Open full-resolution photo">
+            <img id="detailPhoto" alt="Original advertisement poster" loading="lazy" />
+          </a>
+          <p class="photo-hint">Click image to view full size</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Upload & AI Extraction Modal -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal modal-admin">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-admin">Admin Tool</span>
+          <h2 id="adminModalTitle">Add PhD / Postdoc Ad Photos</h2>
+          <p class="modal-subtitle">Upload screenshots or flyers → Gemini AI extracts the details → Review &amp; Publish</p>
+        </div>
+        <button class="icon-btn close-modal" data-close="adminModal" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Connection / Settings Accordion -->
+        <details id="adminSettingsBox" class="settings-box" open>
+          <summary>
+            <span>⚙️ Setup Keys (stored only in your own browser)</span>
+            <span id="connectionStatus" class="status-pill">Not configured</span>
+          </summary>
+          <div class="settings-grid">
+            <div class="field">
+              <label for="geminiKeyInput">
+                Google Gemini API Key <span class="label-hint">(Free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com</a>)</span>
+              </label>
+              <input id="geminiKeyInput" type="password" placeholder="AIzaSy…" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="geminiModelInput">Gemini Model</label>
+              <input id="geminiModelInput" type="text" value="gemini-2.5-flash" />
+            </div>
+            <div class="field" id="githubRepoField">
+              <label for="githubRepoInput">
+                GitHub Repository <span class="label-hint">(Optional: <code>username/repo</code> to publish live)</span>
+              </label>
+              <input id="githubRepoInput" type="text" placeholder="yourname/phd-postdoc-board" autocomplete="off" />
+            </div>
+            <div class="field" id="githubTokenField">
+              <label for="githubTokenInput">
+                GitHub Personal Access Token <span class="label-hint">(Contents: Read &amp; Write)</span>
+              </label>
+              <input id="githubTokenInput" type="password" placeholder="github_pat_…" autocomplete="off" />
+            </div>
+          </div>
+          <div class="settings-footer">
+            <span id="localModeBadge" class="local-mode-badge hidden">🟢 Local server detected — Publish saves directly to disk!</span>
+            <div class="settings-btns">
+              <button id="saveSettingsBtn" class="btn btn-secondary btn-sm" type="button">Save Keys in Browser</button>
+              <button id="clearSettingsBtn" class="btn btn-ghost btn-sm" type="button">Clear Keys</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- Drop Zone -->
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Select or drop ad photos">
+          <input id="photoFileInput" type="file" accept="image/*" multiple hidden />
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p><strong>Drag &amp; drop ad photos here</strong> or click to browse</p>
+          <span class="drop-hint">Supports PNG, JPG, JPEG, WebP · Multiple photos at once</span>
+        </div>
+
+        <div id="selectedFilesBar" class="selected-files hidden">
+          <div id="selectedFilesList" class="file-chips"></div>
+          <button id="extractBtn" class="btn btn-primary" type="button">✨ Extract Details with AI</button>
+        </div>
+
+        <div id="extractProgress" class="progress-banner hidden"></div>
+
+        <!-- Extracted Review Drafts -->
+        <div id="draftsSection" class="drafts-section hidden">
+          <div class="drafts-header">
+            <h3>Review &amp; Edit Extracted Listings (<span id="draftsCount">0</span>)</h3>
+            <p>Check the fields below before publishing. You can edit any box or remove false positives.</p>
+          </div>
+          <div id="draftsList" class="drafts-list"></div>
+
+          <div class="publish-bar">
+            <button id="publishBtn" class="btn btn-primary" type="button">🚀 Publish to Webpage</button>
+            <button id="downloadJsonBtn" class="btn btn-secondary" type="button">⬇️ Download Updated listings.json</button>
+            <button id="discardDraftsBtn" class="btn btn-ghost" type="button">Discard</button>
+          </div>
+          <div id="publishStatus" class="publish-status hidden"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

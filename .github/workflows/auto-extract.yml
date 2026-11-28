@@ -1,0 +1,46 @@
+name: Auto-Extract PhD & Postdoc Ad Photos
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'photos/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Extract new ad photos with Gemini Vision
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::warning::GEMINI_API_KEY secret is not configured yet. Add it in Repo Settings -> Secrets and variables -> Actions."
+            exit 0
+          fi
+          python3 scripts/extract_photos.py
+
+      - name: Commit updated listings.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet data/listings.json; then
+            echo "No changes to data/listings.json"
+            exit 0
+          fi
+          git add data/listings.json
+          git commit -m "Auto-update listings from new ad photo(s) [skip ci]"
+          git push
