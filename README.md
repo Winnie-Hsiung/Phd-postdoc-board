@@ -9,3 +9,4 @@ Link: https://winnie-hsiung.github.io/Phd-postdoc-board/
 ## Author & Copyright
 
 Created by **Shih-Yi Winnie Hsiung**.
+Copyright © 2026 Shih-Yi Winnie Hsiung. All rights reserved.
