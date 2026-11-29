@@ -4,3 +4,8 @@ A free, lightweight webpage that displays curated PhD programs, postdoctoral pos
 
 
 Link: https://winnie-hsiung.github.io/Phd-postdoc-board/
+
+
+## Author & Copyright
+
+Created by **Shih-Yi Winnie Hsiung**.
