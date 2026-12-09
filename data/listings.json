@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T01:09:11.718Z",
+  "updated_at": "2026-12-09T03:15:35.802Z",
   "processed_files": {
     "photos/pasteur_protein_design_postdoc.jpg": "e385ef17a451df8629f912fa6f50baa7740e6507792956676a1e297f50a23f73",
     "photos/eth_zurich_multimodal_postdoc.jpg": "eb84c37d6eb1675b993b94d5ee888d7cf4e0054340dc87786f8dc5e685f1c2c8",
@@ -56,6 +56,30 @@
     "photos/qub_glycan_antibody_phd.jpg": "f2161e80baf0a9ecd04ac1bf13c2880cd08e9dec9100d1d76f007d92aa2d9c7c"
   },
   "listings": [
+    {
+      "id": "post-mxfk2lfk-r8gt",
+      "title": "PhD Students - Engineering for Sustainable, Healthy & Smart Food Systems",
+      "institution": "Purdue University",
+      "level": "PhD",
+      "level_detail": "PhD Students",
+      "deadline": "",
+      "department": "CIFTCI Lab, Department of Food Science",
+      "faculty": "Food Science",
+      "country": "USA",
+      "city": "",
+      "start_date": "Summer or Spring 2027",
+      "duration": "",
+      "tuition": "",
+      "funding": "Research Assistantship",
+      "language": "English",
+      "supervisor": "Prof. Ozan Ciftci",
+      "required_documents": "CV and a one-page research statement sent with subject 'PhD Application – Ciftci Lab.'",
+      "email": "ociftci@purdue.edu",
+      "url": "",
+      "notes": "Seeking highly motivated PhD students to work on sustainable food processing, food design & health, and intelligent food manufacturing. Candidates should hold an MS in food engineering, food science, chemical/biological/agricultural engineering, chemistry, or a related field.",
+      "source_photo": "photos/Screenshot_2026-12-09_at_12_14_58_PM_2j7u.png",
+      "added_at": "2026-12-09T03:15:33.247Z"
+    },
     {
       "id": "post-mxffjqz9-ci5f",
       "title": "Postgraduate Research Scholarship in Perceptions and Behaviours around Vaping",
