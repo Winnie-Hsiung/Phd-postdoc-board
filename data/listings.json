@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T03:15:35.802Z",
+  "updated_at": "2026-12-11T02:08:04.049Z",
   "processed_files": {
     "photos/pasteur_protein_design_postdoc.jpg": "e385ef17a451df8629f912fa6f50baa7740e6507792956676a1e297f50a23f73",
     "photos/eth_zurich_multimodal_postdoc.jpg": "eb84c37d6eb1675b993b94d5ee888d7cf4e0054340dc87786f8dc5e685f1c2c8",
@@ -56,6 +56,30 @@
     "photos/qub_glycan_antibody_phd.jpg": "f2161e80baf0a9ecd04ac1bf13c2880cd08e9dec9100d1d76f007d92aa2d9c7c"
   },
   "listings": [
+    {
+      "id": "post-mxicjg4s-4dbk",
+      "title": "Generative Biology EIT Doctoral Training Programme",
+      "institution": "University of Oxford",
+      "level": "PhD",
+      "level_detail": "DPhil (PhD) Studentships",
+      "deadline": "2027-01-06",
+      "department": "Generative Biology Institute, MRC Weatherall Institute of Molecular Medicine",
+      "faculty": "Generative Biology",
+      "country": "UK",
+      "city": "Oxford",
+      "start_date": "2027-28 entry",
+      "duration": "4 years",
+      "tuition": "Fully funded",
+      "funding": "Fully funded studentships (regardless of nationality)",
+      "language": "English",
+      "supervisor": "Leopold Parts, Mira Kassouf",
+      "required_documents": "",
+      "email": "",
+      "url": "https://lnkd.in/etKmVfDK",
+      "notes": "Two DPhil projects combining computational and experimental research to investigate building a human chromosome arm from scratch and testing chromosome reduction limits.",
+      "source_photo": "photos/IMG_7613_jek7.jpeg",
+      "added_at": "2026-12-11T02:08:01.131Z"
+    },
     {
       "id": "post-mxfk2lfk-r8gt",
       "title": "PhD Students - Engineering for Sustainable, Healthy & Smart Food Systems",
