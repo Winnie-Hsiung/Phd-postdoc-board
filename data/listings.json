@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T12:20:02.047Z",
+  "updated_at": "2026-12-16T02:40:11.573Z",
   "processed_files": {
     "photos/pasteur_protein_design_postdoc.jpg": "e385ef17a451df8629f912fa6f50baa7740e6507792956676a1e297f50a23f73",
     "photos/eth_zurich_multimodal_postdoc.jpg": "eb84c37d6eb1675b993b94d5ee888d7cf4e0054340dc87786f8dc5e685f1c2c8",
@@ -56,6 +56,30 @@
     "photos/qub_glycan_antibody_phd.jpg": "f2161e80baf0a9ecd04ac1bf13c2880cd08e9dec9100d1d76f007d92aa2d9c7c"
   },
   "listings": [
+    {
+      "id": "post-mxpiw0we-yo8k",
+      "title": "UK Intelligence Community Postdoctoral Research Fellowships",
+      "institution": "Loughborough University / Royal Academy of Engineering",
+      "level": "Fellowship",
+      "level_detail": "Postdoctoral Research Fellowship",
+      "deadline": "",
+      "department": "Systems Engineering Group",
+      "faculty": "Software and Systems Assurance",
+      "country": "UK",
+      "city": "Loughborough",
+      "start_date": "",
+      "duration": "",
+      "tuition": "",
+      "funding": "",
+      "language": "English",
+      "supervisor": "Lipika Deka PhD",
+      "required_documents": "Get in touch if one of the listed topics aligns with your research.",
+      "email": "",
+      "url": "https://lnkd.in/eaU7ScXC",
+      "notes": "Seeking early-career researchers (up to 5 years postdoc experience) for proposal submission in topics covering security of building automation systems, explainable methods for complex networks, vehicle data flow visualization, and AI security.",
+      "source_photo": "photos/Screenshot_2026-12-16_at_11_38_55_AM_vyfu.png",
+      "added_at": "2026-12-16T02:40:08.846Z"
+    },
     {
       "id": "post-mxoo5mqv-vgg1",
       "title": "PhD | Evolution of animal cell types",
