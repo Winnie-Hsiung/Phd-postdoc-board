@@ -1,6 +1,6 @@
 # PhD & Postdoc Opportunities Board
 
-DOI: 10.5281/zenodo.25551450
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25551450.svg)](https://doi.org/10.5281/zenodo.25551450)
 
 A free, lightweight webpage that displays curated PhD programs, postdoctoral positions, and research openings — and **automatically reads new ad photos/screenshots with Google Gemini AI** to add them to the webpage.
 
